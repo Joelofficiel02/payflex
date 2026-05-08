@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYFLEX | Earn Effortlessly</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --green: #22c55e;
+            --blue: #2563eb;
+            --deep-blue: #1e3a8a;
+            --orange: #f59e0b;
+            --white: #ffffff;
+            --light-bg: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--white); color: var(--deep-blue); line-height: 1.6; overflow-x: hidden; }
+        .container { width: 90%; max-width: 1100px; margin: auto; }
+
+        /* REFINED BUTTONS */
+        .btn { padding: 14px 28px; border-radius: 12px; color: white; text-decoration: none; font-weight: 700; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor:pointer; display: inline-block; border: none; font-size: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); filter: brightness(1.1); }
+        .btn-blue { background: linear-gradient(135deg, var(--blue), var(--deep-blue)); }
+        .btn-green { background: linear-gradient(135deg, var(--green), #16a34a); }
+        .btn-orange { background: linear-gradient(135deg, var(--orange), #d97706); }
+        .btn-outline { border: 2px solid white; color: white; background: rgba(255,255,255,0.1); backdrop-filter: blur(5px); }
+
+        /* HEADER */
+        .header { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.03); position: sticky; top: 0; z-index: 1000; height: 85px; display: flex; align-items: center; }
+        .nav { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 800; color: var(--blue); text-decoration: none; }
+        .logo img { width: 45px; height: 45px; border-radius: 10px; }
+
+        .nav-menu { display: flex; align-items: center; gap: 25px; }
+        .nav-menu a { color: var(--deep-blue); text-decoration: none; font-weight: 600; transition: 0.3s; font-size: 15px; }
+        .nav-menu a:hover { color: var(--blue); }
+
+        .menu-toggle { display: none; font-size: 24px; cursor: pointer; color: var(--deep-blue); }
+
+        /* HERO SECTION */
+        .hero { background: linear-gradient(135deg, var(--deep-blue) 0%, var(--blue) 100%); color: white; padding: 100px 0; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -10%; right: -5%; width: 400px; height: 400px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+        
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 50px; position: relative; z-index: 2; }
+        .hero-text h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 25px; font-weight: 800; animation: fadeInLeft 0.8s ease; }
+        .hero-text p { font-size: 1.25rem; margin-bottom: 35px; opacity: 0.9; animation: fadeInLeft 1s ease; }
+        .hero-buttons { display: flex; gap: 15px; animation: fadeInUp 1.2s ease; }
+        .hero-image img { width: 100%; max-width: 480px; border-radius: 30px; box-shadow: 0 30px 60px rgba(0,0,0,0.4); transform: perspective(1000px) rotateY(-10deg) rotateX(5deg); transition: 0.5s; animation: float 6s ease-in-out infinite; }
+        .hero-image img:hover { transform: perspective(1000px) rotateY(0deg) scale(1.02); }
+
+        /* HOW IT WORKS */
+        .how-it-works { padding: 100px 0; background: var(--white); }
+        .how-it-works h2 { font-size: 2.8rem; margin-bottom: 60px; text-align: center; font-weight: 800; }
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .step { padding: 50px 30px; border-radius: 24px; background: var(--light-bg); transition: 0.4s; border: 1px solid transparent; text-align: center; }
+        .step:hover { transform: translateY(-12px); background: white; border-color: var(--blue); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .number { display: inline-block; width: 70px; height: 70px; border-radius: 20px; color: white; line-height: 70px; margin-bottom: 25px; font-weight: 800; font-size: 1.8rem; transform: rotate(-5deg); transition: 0.3s; }
+        .step:hover .number { transform: rotate(0deg) scale(1.1); }
+        .blue { background: linear-gradient(135deg, var(--blue), var(--deep-blue)); } 
+        .green { background: linear-gradient(135deg, var(--green), #16a34a); } 
+        .orange { background: linear-gradient(135deg, var(--orange), #d97706); }
+
+        /* TESTIMONIALS */
+        .testimonials { background: #f1f5f9; padding: 100px 0; text-align: center; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 50px; }
+        .testimonial { background: white; padding: 40px 30px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border-bottom: 4px solid var(--blue); transition: 0.3s; }
+        .testimonial:hover { transform: scale(1.03); }
+        .testimonial img { border-radius: 50%; width: 90px; height: 90px; object-fit: cover; margin-bottom: 20px; border: 5px solid #f8fafc; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .stars { color: var(--orange); margin-bottom: 15px; font-size: 0.9rem; }
+
+        /* FOOTER */
+        .footer { background: var(--deep-blue); color: white; padding: 70px 0 40px; }
+        .footer-flex { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 40px; }
+        .footer-info p { margin-bottom: 8px; opacity: 0.7; font-size: 15px; }
+        .social-links a { color: white; margin-left: 15px; font-size: 1.4rem; transition: 0.3s; opacity: 0.8; }
+        .social-links a:hover { color: var(--orange); opacity: 1; transform: translateY(-3px); }
+
+        /* ANIMATIONS */
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-20px) rotate(1deg); } }
+        @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* MODALS */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(8px); z-index: 2000; justify-content: center; align-items: center; padding: 20px; }
+        .modal-content { background: white; padding: 45px; border-radius: 30px; width: 100%; max-width: 480px; position: relative; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.2); }
+        .modal-content h2 { margin-bottom: 30px; color: var(--deep-blue); font-weight: 800; }
+        .modal-content input { width: 100%; padding: 15px; margin: 12px 0; border-radius: 12px; border: 1px solid #e2e8f0; font-size: 16px; background: #f8fafc; transition: 0.3s; }
+        .modal-content input:focus { border-color: var(--blue); outline: none; background: white; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
+        .close-modal { position: absolute; top: 25px; right: 25px; font-size: 24px; cursor: pointer; color: #94a3b8; }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-menu { position: fixed; top: 85px; left: -100%; flex-direction: column; background: white; width: 100%; height: calc(100vh - 85px); padding: 40px; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+            .nav-menu.active { left: 0; }
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2.8rem; }
+            .hero-buttons { flex-direction: column; }
+            .hero-image { order: -1; }
+            .steps, .testimonial-grid { grid-template-columns: 1fr; }
+            .footer-flex { flex-direction: column; text-align: center; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <a href="#" class="logo">
+            <img src="./logo.png" alt="Logo">
+            <span>PAYFLEX</span>
+        </a>
+        <div class="menu-toggle" id="mobile-toggle"><i class="fas fa-bars"></i></div>
+        <nav class="nav-menu" id="nav-menu">
+            <a href="#" onclick="openModal('aboutModal')">About Us</a>
+            <button class="btn btn-blue" onclick="openModal('loginModal')">Sign In</button>
+            <button class="btn btn-orange" onclick="openModal('regModal')">Join Now</button>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <h1>Earn Money by Completing Simple Tasks</h1>
+            <p>The #1 platform for receipt delivery and micro-tasks. Turn your spare time into a steady income stream today.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-green" onclick="openModal('regModal')">Get Started Now</button>
+                <button class="btn btn-outline" onclick="document.querySelector('.how-it-works').scrollIntoView({behavior: 'smooth'})">Learn More</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="./logo.png" alt="Earning App">
+        </div>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <div class="container">
+        <h2>How PAYFLEX Works</h2>
+        <div class="steps">
+            <div class="step">
+                <span class="number blue">1</span>
+                <h3>Register</h3>
+                <p>Create your free account and choose a task package that fits your goals.</p>
+            </div>
+            <div class="step">
+                <span class="number green">2</span>
+                <h3>Complete Tasks</h3>
+                <p>Submit shopping receipts or review short digital content to earn points instantly.</p>
+            </div>
+            <div class="step">
+                <span class="number orange">3</span>
+                <h3>Get Paid</h3>
+                <p>Withdraw your earnings directly to your mobile wallet or bank with zero delay.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials">
+    <div class="container">
+        <h2>What Our Earners Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                <img src="https://i.pravatar.cc/150?u=1" alt="User">
+                <h4>Jean Pierre</h4>
+                <div class="stars">⭐⭐⭐⭐</div>
+                <p>"PAYFLEX has been a lifesaver. I earn enough daily to cover my transport and small bills!"</p>
+            </div>
+            <div class="testimonial">
+                <img src="https://i.pravatar.cc/150?u=2" alt="User">
+                <h4>Sarah M.</h4>
+                <div class="stars">⭐⭐⭐</div>
+                <p>"The receipt tasks are so simple. I've already made three successful withdrawals this month."</p>
+            </div>
+            <div class="testimonial">
+                <img src="https://i.pravatar.cc/150?u=3" alt="User">
+                <h4>David K.</h4>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Best platform for side income in Cameroon. The support team is very responsive."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer-flex">
+        <div class="footer-info">
+            <p><strong>PAYFLEX Global</strong></p>
+            <p>📞 +237 681909442 | 📍 SIMBOCK</p>
+            <p>✉ tasknova.help@gmail.com</p>
+            <p style="margin-top:20px; font-size: 13px; opacity: 0.5;">© 2026 PAYFLEX. All rights reserved.</p>
+        </div>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+</footer>
+
+<div class="modal-overlay" id="loginModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
+        <h2>User Login</h2>
+        <input type="tel" placeholder="Phone Number" id="loginPhone">
+        <input type="password" placeholder="Password" id="loginPass">
+        <button class="btn btn-blue" style="width:100%; margin-top:10px;" onclick="handleAuth('Login')">Secure Login</button>
+        <p style="margin-top:20px; font-size: 14px; color: #64748b;">Forgot password? <a href="#" style="color:var(--blue); font-weight:600;">Reset it</a></p>
+    </div>
+</div>
+
+<div class="modal-overlay" id="regModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('regModal')">&times;</span>
+        <h2>Create Account</h2>
+        <input type="text" placeholder="Full Name">
+        <input type="tel" placeholder="Phone Number">
+        <input type="password" placeholder="Create Password">
+        <input type="password" placeholder="Confirm Password">
+        <button class="btn btn-orange" style="width:100%; margin-top:10px;" onclick="handleAuth('Registration')">Start Earning</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="aboutModal">
+    <div class="modal-content" style="max-width: 600px; text-align: left;">
+        <span class="close-modal" onclick="closeModal('aboutModal')">&times;</span>
+        <h2 style="text-align: center;">About PAYFLEX</h2>
+        <div style="max-height: 350px; overflow-y: auto; padding-right: 15px; font-size: 15px; color: #475569; line-height: 1.8;">
+            <p>Welcome to PAYFLEX, the premier destination for micro-tasking in Central Africa. Our mission is to provide accessible earning opportunities to everyone with a smartphone.</p><br>
+            <p><strong>Our Services:</strong> We specialize in data verification, receipt processing, and digital content analysis. By participating, you help global brands improve their data while earning real rewards.</p><br>
+            <p><strong>Safety & Security:</strong> Your security is our priority. All transactions are encrypted, and your data is protected under our strict privacy guidelines.</p>
+        </div>
+        <button class="btn btn-green" style="width:100%; margin-top:25px;" onclick="closeModal('aboutModal')">Get Started</button>
+    </div>
+</div>
+
+<script>
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    mobileToggle.onclick = () => {
+        navMenu.classList.toggle('active');
+        mobileToggle.querySelector('i').classList.toggle('fa-bars');
+        mobileToggle.querySelector('i').classList.toggle('fa-times');
+    };
+
+    function openModal(id) {
+        document.getElementById(id).style.display = 'flex';
+        navMenu.classList.remove('active'); 
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).style.display = 'none';
+    }
+
+    function handleAuth(type) {
+        alert(type + " successful! Redirecting to your dashboard...");
+        location.reload(); 
+    }
+
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal-overlay')) {
+            event.target.style.display = 'none';
+        }
+    };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PAYFLEX | Professional Hub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e3a8a;
+            --accent: #fbbf24;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --glass: rgba(255, 255, 255, 0.98);
+            --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            --deep-blue-header: #1e3a8a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+        body { background: var(--bg-gradient); color: var(--secondary); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+        /* --- NAVIGATION --- */
+        .navbar { 
+            background: var(--glass); backdrop-filter: blur(15px); 
+            height: 75px; display: flex; align-items: center; 
+            position: sticky; top: 0; z-index: 2000; 
+            border-bottom: 1px solid rgba(0,0,0,0.08); padding: 0 5%;
+            justify-content: space-between;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; color: var(--primary); font-size: 1.4rem; }
+        .nav-brand img { width: 42px; }
+
+        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        .nav-link { text-decoration: none; color: var(--secondary); font-weight: 700; font-size: 0.85rem; transition: 0.3s; display: flex; align-items: center; gap: 6px; }
+
+        /* DROPDOWN */
+        .dropdown { position: relative; }
+        .drop-btn { background: var(--secondary); color: white; border: none; padding: 10px 18px; border-radius: 12px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px; font-size: 0.85rem; transition: 0.3s; }
+        .drop-content { 
+            display: none; position: absolute; right: 0; top: 50px; 
+            background: white; min-width: 200px; border-radius: 15px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); overflow: hidden; border: 1px solid #f1f5f9;
+        }
+        .drop-content a { display: block; padding: 14px 20px; text-decoration: none; color: var(--secondary); font-size: 0.9rem; border-bottom: 1px solid #f8fafc; }
+        .dropdown:hover .drop-content { display: block; }
+
+        /* --- DASHBOARD WRAPPER --- */
+        .main-wrapper { padding: 25px 5%; max-width: 1400px; margin: auto; display: flex; flex-direction: column; gap: 40px; }
+
+        /* --- RESTORED SCREENSHOT HEADER BAR --- */
+        .stats-header-bar {
+            background: var(--deep-blue-header);
+            padding: 35px 45px;
+            border-radius: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(30, 58, 138, 0.25);
+            color: white;
+            flex-wrap: wrap;
+            gap: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .header-item { flex: 1; min-width: 150px; }
+        .header-item span { 
+            display: block; 
+            font-size: 0.65rem; 
+            text-transform: uppercase; 
+            opacity: 0.7; 
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        .header-item h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
+        .status-active { color: #22c55e; font-weight: 900; }
+
+        /* --- SECTION TITLES --- */
+        .section-title { font-size: 1.3rem; font-weight: 900; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+        .section-title::after { content: ''; flex: 1; height: 1px; background: rgba(30, 58, 138, 0.1); }
+
+        /* --- ACTIVE WORKSPACES --- */
+        .workspace-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .work-card { 
+            background: white; border-radius: 22px; border: 1px solid #e2e8f0; 
+            padding: 22px; display: none; position: relative; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03); animation: slideUp 0.5s ease forwards;
+        }
+        .work-card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 12px 25px rgba(37, 99, 235, 0.12); }
+        .badge-live { position: absolute; top: 15px; right: 15px; background: var(--danger); color: white; font-size: 0.6rem; padding: 4px 10px; border-radius: 50px; font-weight: 900; animation: pulse 1.5s infinite; }
+
+        /* --- THE 6 TASK PACKAGES (FULL DETAIL) --- */
+        .package-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .pkg-card { 
+            background: white; border-radius: 28px; overflow: hidden; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;
+            display: flex; flex-direction: column; transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .pkg-card:hover { transform: translateY(-12px); box-shadow: 0 25px 50px rgba(0,0,0,0.12); }
+        
+        .pkg-media { height: 210px; position: relative; overflow: hidden; }
+        .pkg-media img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+        .pkg-card:hover .pkg-media img { transform: scale(1.1); }
+        .pkg-price { position: absolute; top: 15px; right: 15px; background: var(--secondary); color: white; padding: 8px 16px; border-radius: 12px; font-weight: 800; font-size: 0.85rem; }
+
+        .pkg-details { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .pkg-details h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--secondary); font-weight: 800; }
+        .pkg-details p { font-size: 0.85rem; color: #64748b; line-height: 1.6; margin-bottom: 25px; }
+
+        /* RESPONSIVE BUTTONS */
+        .btn-full { width: 100%; padding: 16px; border-radius: 14px; border: none; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: 0.3s; font-size: 0.85rem; }
+        .btn-blue { background: var(--primary); color: white; box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2); }
+        .btn-gold { background: linear-gradient(45deg, #f59e0b, #fbbf24); color: #78350f; box-shadow: 0 6px 15px rgba(245, 158, 11, 0.2); }
+        .btn-green { background: var(--success); color: white; box-shadow: 0 6px 15px rgba(34, 197, 94, 0.2); }
+        .btn-translate { background: linear-gradient(45deg, #8b5cf6, #2563eb); color: white; box-shadow: 0 6px 15px rgba(139, 92, 246, 0.2); }
+        .btn-full:active { transform: scale(0.96); }
+        .btn-full:disabled { background: #cbd5e1; color: #94a3b8; box-shadow: none; cursor: not-allowed; }
+
+        /* --- RESTORED HISTORY TABLE --- */
+        .history-container { background: white; border-radius: 26px; padding: 30px; border: 1px solid #e2e8f0; overflow-x: auto; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+        table { width: 100%; border-collapse: collapse; min-width: 750px; }
+        th { text-align: left; padding: 15px; font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; border-bottom: 2px solid #f1f5f9; letter-spacing: 1px; }
+        td { padding: 20px 15px; border-bottom: 1px solid #f8fafc; font-size: 0.9rem; font-weight: 600; }
+        .status-tag { padding: 6px 14px; border-radius: 50px; font-size: 0.75rem; font-weight: 800; background: #fef3c7; color: #92400e; display: inline-flex; align-items: center; gap: 8px; }
+
+        /* --- RESTORED FULL FOOTER --- */
+        .footer { background: var(--secondary); color: white; padding: 70px 5% 40px; margin-top: 80px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 50px; max-width: 1400px; margin: auto; }
+        .footer h4 { margin-bottom: 20px; font-size: 1.1rem; }
+        .footer p { font-size: 0.85rem; opacity: 0.7; line-height: 1.8; margin-bottom: 10px; }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 0 20px; }
+            .nav-actions { display: none; }
+            .stats-header-bar { padding: 25px; border-radius: 20px; }
+            .header-item { min-width: 45%; }
+            .header-item h2 { font-size: 1.2rem; }
+            .package-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="home.html" class="nav-brand">
+            <img src="../New folder/logo.png" alt="TN">
+            <span>PAYFLEX</span>
+        </a>
+        <div class="dropdown" style="display: block; @media(min-width:768px){display:none;}">
+            <button class="drop-btn"><i class="fa fa-bars"></i></button>
+            <div class="drop-content">
+                <a href="home.html">Home</a>
+                <a href="Users_Profile.html">Profile</a>
+                <a href="logout.php">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        
+        <section class="stats-header-bar">
+            <div class="header-item">
+                <span>Account Balance</span>
+                <h2 id="balance">25,000 XAF</h2>
+            </div>
+            <div class="header-item">
+                <span>Current VIP Level</span>
+                <h2 id="tier">Standard</h2>
+            </div>
+            <div class="header-item">
+                <span>Total Earnings</span>
+                <h2>14,500 XAF</h2>
+            </div>
+            <div class="header-item">
+                <span>Status</span>
+                <h2 class="status-active">Active</h2>
+            </div>
+        </section>
+
+        <section id="workSection">
+            <h2 class="section-title"><i class="fa fa-folder-open" style="color:var(--primary)"></i> Active Workspaces</h2>
+            <div class="workspace-grid">
+                <div id="office-gold" class="work-card" onclick="location.href='Workspace.php?type=cars'"><span class="badge-live">LIVE</span><h3 style="color:var(--accent)"><i class="fa fa-car"></i> Golden Auto Office</h3><p style="font-size:0.75rem; color:#64748b; margin-top:5px;">Process car dealership invoices.</p></div>
+                <div id="office-shoes" class="work-card" onclick="location.href='Workspace.php?type=shoes'"><span class="badge-live">LIVE</span><h3 style="color:var(--primary)"><i class="fa fa-shoe-prints"></i> Shoe Retail Hub</h3><p style="font-size:0.75rem; color:#64748b; margin-top:5px;">Analyze athletic footwear inventory.</p></div>
+                <div id="office-dresses" class="work-card" onclick="location.href='Workspace.php?type=dresses'"><span class="badge-live">LIVE</span><h3 style="color:var(--success)"><i class="fa fa-shirt"></i> Apparel Center</h3><p style="font-size:0.75rem; color:#64748b; margin-top:5px;">Process dress and clothing receipts.</p></div>
+                <div id="office-translate" class="work-card" onclick="location.href='Workspace.php?type=translate'"><span class="badge-live">LIVE</span><h3 style="color:#8b5cf6"><i class="fa fa-language"></i> Linguistic Hub</h3><p style="font-size:0.75rem; color:#64748b; margin-top:5px;">Translate job letters (EN/FR/SP/DU).</p></div>
+                <div id="office-computer" class="work-card" onclick="location.href='Workspace.php?type=computer'"><span class="badge-live">LIVE</span><h3 style="color:var(--primary)"><i class="fa fa-desktop"></i> Hardware Hub</h3><p style="font-size:0.75rem; color:#64748b; margin-top:5px;">Verify laptop/PC serial numbers.</p></div>
+                <div id="office-watches" class="work-card" onclick="location.href='Workspace.php?type=watches'"><span class="badge-live">LIVE</span><h3 style="color:var(--accent)"><i class="fa fa-clock"></i> Accessory Suite</h3><p style="font-size:0.75rem; color:#64748b; margin-top:5px;">Match luxury watch retail invoices.</p></div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title"><i class="fa fa-bolt" style="color:var(--accent)"></i> Subscription Packages</h2>
+            <div class="package-container">
+                <div class="pkg-card">
+                    <div class="pkg-media"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80"><span class="pkg-price">25,000 XAF</span></div>
+                    <div class="pkg-details"><h3>Golden Auto</h3><p>Process luxury vehicle dealership receipts. Highest commission tier.</p><a href="golden_car.html"><button class="btn-full btn-gold" onclick="subscribe(this, 25000, 'office-gold', 'Golden')">Subscribe Now</button></a></div>
+                </div>
+                <div class="pkg-card">
+                    <div class="pkg-media"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"><span class="pkg-price">10,000 XAF</span></div>
+                    <div class="pkg-details"><h3>Athletic Shoes</h3><p>Log inventory for international footwear brands and sneakers.</p><a href="athletic_shoe.html"><button class="btn-full btn-blue" onclick="subscribe(this, 10000, 'office-shoes', 'Shoe Specialist')">Subscribe Now</button></a></div>
+                </div>
+                <div class="pkg-card">
+                    <div class="pkg-media"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80"><span class="pkg-price">8,000 XAF</span></div>
+                    <div class="pkg-details"><h3>Fashion Apparel</h3><p>Verify wholesale manufacturing orders for retail clothing items.</p><a href="fashion_aparel.html"><button class="btn-full btn-green" onclick="subscribe(this, 8000, 'office-dresses', 'Apparel Expert')">Subscribe Now</button></a></div>
+                </div>
+                <div class="pkg-card">
+                    <div class="pkg-media"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"><span class="pkg-price">15,000 XAF</span></div>
+                    <div class="pkg-details"><h3>Letter Translation</h3><p>Translate official job letters (English, French, Spanish, Dutch).</p><a href="letter.html"><button class="btn-full btn-translate" onclick="subscribe(this, 15000, 'office-translate', 'Translator')">Subscribe Now</button></a></div>
+                </div>
+                <div class="pkg-card">
+                    <div class="pkg-media"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80"><span class="pkg-price">12,000 XAF</span></div>
+                    <div class="pkg-details"><h3>Computer Hub</h3><p>Data processing for high-end computing and hardware receipts.</p><a href="compuder_hub.html"><button class="btn-full btn-blue" onclick="subscribe(this, 12000, 'office-computer', 'Hardware Analyst')">Subscribe Now</button></a></div>
+                </div>
+                <div class="pkg-card">
+                    <div class="pkg-media"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"><span class="pkg-price">5,000 XAF</span></div>
+                    <div class="pkg-details"><h3>Luxury Watches</h3><p>Entry-level verification of timepiece retail and wholesale invoices.</p><a href="luxury_watch.html"><button class="btn-full btn-green" onclick="subscribe(this, 5000, 'office-watches', 'Watch Expert')">Subscribe Now</button></a></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title"><i class="fa fa-history" style="color:var(--secondary)"></i> Pending Approval Queue</h2>
+            <div class="history-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Batch ID</th>
+                            <th>Category</th>
+                            <th>Commission</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>#TN-92101</td><td>Car Receipt (Golden)</td><td style="color:var(--success)">+ 2,500 XAF</td><td><span class="status-tag"><i class="fa fa-sync fa-spin"></i> Pending Review</span></td></tr>
+                        <tr><td>#TN-88240</td><td>Job Translation (Spanish)</td><td style="color:var(--success)">+ 1,800 XAF</td><td><span class="status-tag"><i class="fa fa-sync fa-spin"></i> Pending Review</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>PAYFLEX</h4>
+                <p>The leading digital task verification platform in Cameroon. Empowering users through secure remote work.</p>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <p>📞 WhatsApp: +237 681909442</p>
+                <p>✉ help@tasknova.com</p>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div style="display:flex; gap:15px; font-size:1.5rem;">
+                    <i class="fab fa-whatsapp"></i> <i class="fab fa-telegram"></i> <i class="fab fa-facebook"></i>
+                </div>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top:50px; opacity:0.3; font-size:0.7rem;">© 2026 PAYFLEX Cameroon. Licensed & Verified.</p>
+    </footer>
+
+    <script>
+        let wallet = 25000;
+        function subscribe(btn, price, officeId, tierName) {
+            if (wallet >= price) {
+                wallet -= price;
+                document.getElementById('balance').innerText = wallet.toLocaleString() + " XAF";
+                document.getElementById('tier').innerText = tierName;
+                btn.innerText = "Activated ✅"; btn.disabled = true; btn.style.background = "#94a3b8";
+                const office = document.getElementById(officeId);
+                if(office) { office.style.display = "block"; office.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            } else { alert("Insufficient wallet balance."); }
+        }
+    </script>
+</body>
+</html>

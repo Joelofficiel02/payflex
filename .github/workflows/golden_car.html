@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PayFlex | Golden Auto</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e3a8a;
+            --accent: #fbbf24;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --glass: rgba(255, 255, 255, 0.98);
+            --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            --deep-blue-header: #1e3a8a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+        body { background: var(--bg-gradient); color: var(--secondary); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+        /* --- NAVIGATION --- */
+        .navbar { 
+            background: var(--glass); backdrop-filter: blur(15px); 
+            height: 75px; display: flex; align-items: center; 
+            position: sticky; top: 0; z-index: 2000; 
+            border-bottom: 1px solid rgba(0,0,0,0.08); padding: 0 5%;
+            gap: 15px;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; color: var(--primary); font-size: 1.4rem; margin-right: auto; }
+        .nav-brand img { width: 42px; border-radius: 8px; }
+        
+        .btn-back {
+            text-decoration: none;
+            color: var(--secondary);
+            background: #f1f5f9;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+        .btn-back:hover { background: #e2e8f0; color: var(--primary); }
+
+        /* --- BLUE HEADER BAR --- */
+        .main-wrapper { padding: 25px 5%; max-width: 1400px; margin: auto; display: flex; flex-direction: column; gap: 30px; }
+        
+        .stats-header-bar {
+            background: var(--deep-blue-header);
+            padding: 30px 40px;
+            border-radius: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(30, 58, 138, 0.2);
+            color: white;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .header-item { flex: 1; min-width: 140px; }
+        .header-item span { display: block; font-size: 0.6rem; text-transform: uppercase; opacity: 0.7; margin-bottom: 5px; letter-spacing: 1px; }
+        .header-item h2 { font-size: 1.3rem; font-weight: 800; }
+
+        /* --- PACKAGE STRIP --- */
+        .package-info-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .info-card {
+            background: white; padding: 20px; border-radius: 18px; border: 1px solid #e2e8f0;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .info-card i { font-size: 1.5rem; color: var(--primary); }
+        .info-card div h4 { font-size: 0.75rem; color: #64748b; text-transform: uppercase; }
+        .info-card div p { font-weight: 800; font-size: 1rem; color: var(--secondary); }
+
+        /* --- TASK GRID --- */
+        .section-title { font-size: 1.2rem; font-weight: 900; margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+        .task-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .task-card {
+            background: white; border-radius: 20px; padding: 20px; border: 1px solid #e2e8f0;
+            display: flex; flex-direction: column; gap: 15px; transition: 0.3s;
+        }
+        .task-card.completed { opacity: 0.6; pointer-events: none; border-color: var(--success); }
+        .task-header { display: flex; justify-content: space-between; align-items: flex-start; }
+        .arrival-date { font-size: 0.7rem; color: #94a3b8; background: #f8fafc; padding: 4px 8px; border-radius: 6px; }
+        .task-reward { color: var(--success); font-weight: 800; font-size: 0.9rem; }
+        
+        .car-preview {
+            width: 100%; height: 160px; background: #f1f5f9; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .car-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+        .btn-action {
+            background: var(--primary); color: white; border: none; padding: 12px;
+            border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .btn-action:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center; z-index: 3000;
+        }
+        .modal-content {
+            background: white; width: 95%; max-width: 650px; max-height: 90vh;
+            border-radius: 25px; padding: 30px; position: relative; overflow-y: auto;
+        }
+        .close-modal { position: absolute; top: 20px; right: 20px; cursor: pointer; font-size: 1.5rem; color: #cbd5e1; }
+        
+        .receipt-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .input-group { display: flex; flex-direction: column; gap: 5px; }
+        .input-group.full { grid-column: span 2; }
+        .input-group label { font-size: 0.7rem; font-weight: 800; color: var(--secondary); text-transform: uppercase; }
+        .input-group input, .input-group select {
+            padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; font-size: 0.85rem;
+        }
+        .modal-actions { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .btn-submit { background: var(--success); color: white; border: none; padding: 15px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+        .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-download { background: var(--secondary); color: white; border: none; padding: 15px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+
+        /* --- TABLES --- */
+        .history-box { background: white; border-radius: 20px; border: 1px solid #e2e8f0; overflow: hidden; }
+        .history-box table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        .history-box th { background: #f8fafc; text-align: left; padding: 15px; font-size: 0.7rem; color: #64748b; text-transform: uppercase; }
+        .history-box td { padding: 15px; border-top: 1px solid #f1f5f9; font-size: 0.85rem; font-weight: 600; }
+        .status-pill { padding: 4px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 800; background: #dcfce7; color: #166534; }
+        .status-pending { background: #fef3c7; color: #92400e; }
+
+        .footer { background: var(--secondary); color: white; padding: 50px 5%; margin-top: 60px; }
+        .footer-content { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; }
+
+        @media (max-width: 768px) {
+            .header-item { min-width: 45%; }
+            .task-grid { grid-template-columns: 1fr; }
+            .receipt-form { grid-template-columns: 1fr; }
+            .input-group.full { grid-column: span 1; }
+            .modal-actions { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="Task.html" class="btn-back"><i class="fa fa-arrow-left"></i></a>
+        <a href="home.html" class="nav-brand">
+            <img src="../New folder/logo.png" alt="PF">
+            <span>PAYFLEX</span>
+        </a>
+        <div style="font-weight: 700; font-size: 0.8rem; color: var(--primary);">GOLDEN AUTO</div>
+    </nav>
+
+    <div class="main-wrapper">
+        
+        <section class="stats-header-bar">
+            <div class="header-item">
+                <span>Account Balance</span>
+                <h2>60,500 XAF</h2>
+            </div>
+            <div class="header-item">
+                <span>Fleet Tier</span>
+                <h2 style="color:var(--accent)">Platinum</h2>
+            </div>
+            <div class="header-item">
+                <span>Audit Earnings</span>
+                <h2>15,800 XAF</h2>
+            </div>
+            <div class="header-item">
+                <span>Status</span>
+                <h2 style="color: #22c55e;">Ready</h2>
+            </div>
+        </section>
+
+        <div class="package-info-strip">
+            <div class="info-card">
+                <i class="fa fa-users"></i>
+                <div>
+                    <h4>Active Users</h4>
+                    <p>842 Online</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <i class="fa fa-calendar-alt"></i>
+                <div>
+                    <h4>Expiration Date</h4>
+                    <p>June 05, 2026</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <i class="fa fa-chart-line"></i>
+                <div>
+                    <h4>Weekly Bonus</h4>
+                    <p style="color:var(--success)">+4,500 XAF</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fa fa-car" style="color:var(--accent)"></i> Vehicle Inspection Queue</h2>
+        <div class="task-grid" id="taskGrid">
+            
+            <div class="task-card" id="task-1">
+                <div class="task-header">
+                    <div>
+                        <h3 style="font-size:1rem;">Mercedes-Benz G63</h3>
+                        <span class="arrival-date">Arrival: 10 mins ago</span>
+                    </div>
+                    <span class="task-reward">+2,500 XAF</span>
+                </div>
+                <div class="car-preview">
+                    <img src="https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=500" alt="G-Wagon">
+                </div>
+                <p style="font-size:0.75rem; color:#64748b;">Validate Buyer and engine displacement documents.</p>
+                <button class="btn-action" onclick="openReceipt('Mercedes-Benz G63', '2500 XAF', 'task-1')">Process Vehicle</button>
+            </div>
+
+            <div class="task-card" id="task-2">
+                <div class="task-header">
+                    <div>
+                        <h3 style="font-size:1rem;">Range Rover Sport</h3>
+                        <span class="arrival-date">Arrival: 1 hour ago</span>
+                    </div>
+                    <span class="task-reward">+1,800 XAF</span>
+                </div>
+                <div class="car-preview">
+                    <img src="https://images.unsplash.com/photo-1506469717960-433cebe3f181?auto=format&fit=crop&w=500" alt="Range Rover">
+                </div>
+                <p style="font-size:0.75rem; color:#64748b;">Verify insurance validity and customs clearance logs.</p>
+                <button class="btn-action" onclick="openReceipt('Range Rover Sport', '1800 XAF', 'task-2')">Process Vehicle</button>
+            </div>
+
+            <div class="task-card" id="task-3">
+                <div class="task-header">
+                    <div>
+                        <h3 style="font-size:1rem;">Toyota Hilux 2025</h3>
+                        <span class="arrival-date">Arrival: Today, 07:00 AM</span>
+                    </div>
+                    <span class="task-reward">+1,200 XAF</span>
+                </div>
+                <div class="car-preview">
+                    <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=500" alt="Hilux">
+                </div>
+                <p style="font-size:0.75rem; color:#64748b;">Cross-check fleet registration and dealer stamps.</p>
+                <button class="btn-action" onclick="openReceipt('Toyota Hilux 2025', '1200 XAF', 'task-3')">Process Vehicle</button>
+            </div>
+
+        </div>
+
+        <h2 class="section-title"><i class="fa fa-history" style="color:var(--primary)"></i> Inspection History</h2>
+        <div class="history-box">
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>Audit ID</th>
+                        <th>Vehicle Model</th>
+                        <th>Commission</th>
+                        <th>Logged On</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>#GA-9021</td><td>BMW M4 Competition</td><td>2,000 XAF</td><td>07/05/2026 - 11:45</td><td><span class="status-pill status-pending">In Review</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div class="modal-overlay" id="receiptModal">
+        <div class="modal-content">
+            <i class="fa fa-times close-modal" onclick="closeModal()"></i>
+            <h2 id="modalTitle">Vehicle Audit</h2>
+            <form class="receipt-form" id="receiptForm">
+                <div class="input-group"><label>MAKE/MODEL</label><input type="text" id="refNum" required></div>
+                <div class="input-group"><label>BUYER</label><input type="text" id="serialNum" required></div>
+                <div class="input-group full"><label>REGISTRATION DATE</label><input type="datetime-local" id="regDate" required></div>
+                <div class="input-group full"><label>PRICE</label><input type="text" id="price" required></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-download" id="saveBtn" onclick="saveAndGenerate()"><i class="fa fa-save"></i> Save Report</button>
+                    <button type="submit" class="btn-submit" id="submitBtn" disabled>Submit Report</button>
+                </div>
+                <p id="saveHint" style="grid-column: span 2; font-size: 0.65rem; color: var(--danger); text-align: center; margin-top: 10px;">* Please save report to storage before submitting.</p>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div><h3>PAYFLEX</h3><p style="font-size:0.8rem; opacity:0.6;">Golden Auto & Fleet Logistics Division</p></div>
+            <div><p style="font-size:0.8rem;">Support: +237 681909442</p><p style="font-size:0.8rem; opacity:0.5;">© 2026 PayFlex Cameroon</p></div>
+        </div>
+    </footer>
+
+    <script>
+        let currentItem = ""; 
+        let currentReward = ""; 
+        let currentTaskId = ""; 
+        let isSaved = false;
+
+        function openReceipt(name, reward, taskId) {
+            currentItem = name; 
+            currentReward = reward; 
+            currentTaskId = taskId; 
+            isSaved = false;
+            
+            document.getElementById('modalTitle').innerText = name + " Audit";
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('saveHint').style.display = "block";
+            document.getElementById('receiptModal').style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() { 
+            document.getElementById('receiptModal').style.display = "none"; 
+            document.body.style.overflow = "auto"; 
+            document.getElementById('receiptForm').reset();
+        }
+
+        function saveAndGenerate() {
+            const model = document.getElementById('refNum').value;
+            const buyer = document.getElementById('serialNum').value;
+            const date = document.getElementById('regDate').value;
+            const price = document.getElementById('price').value;
+
+            if(!model || !buyer || !date || !price) {
+                return alert("Fill all details to save the report.");
+            }
+
+            // Create report text
+            const reportData = `GOLDEN AUTO FLEET REPORT\n========================\nVehicle: ${currentItem}\nMake/Model: ${model}\nBuyer Name: ${buyer}\nReg Date: ${date}\nPrice: ${price}\nCommission: ${currentReward}\n========================\nAUDIT STATUS: PASSED`;
+            
+            // Download file
+            const blob = new Blob([reportData], { type: "text/plain" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `Vehicle_Report_${currentItem.replace(/\s+/g, '_')}.txt`;
+            link.click();
+
+            isSaved = true; 
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('saveHint').style.display = "none";
+            alert("Vehicle report saved to your phone!");
+        }
+
+        document.getElementById('receiptForm').onsubmit = function(e) {
+            e.preventDefault();
+            if(!isSaved) return;
+
+            // UI Update
+            const card = document.getElementById(currentTaskId);
+            card.classList.add('completed');
+            card.querySelector('.btn-action').innerText = "Audit Finished";
+            card.querySelector('.btn-action').disabled = true;
+
+            // Add to Table
+            const table = document.getElementById('historyTable').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow(0);
+            const auditID = "GA-" + Math.floor(1000 + Math.random() * 9000);
+            const now = new Date();
+            const logTime = now.toLocaleDateString() + " - " + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+            newRow.innerHTML = `
+                <td>#${auditID}</td>
+                <td>${currentItem}</td>
+                <td>${currentReward}</td>
+                <td>${logTime}</td>
+                <td><span class="status-pill status-pending">In Review</span></td>
+            `;
+
+            alert("Report sent to Fleet Admin."); 
+            closeModal();
+        };
+    </script>
+</body>
+</html>
